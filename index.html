@@ -75,7 +75,7 @@
 </head>
 <body>
     <div class="container">
-        <h1 id="question">Will you be my Valentine?</h1>
+        <h1 id="question">Will you be my Valentine tingu?💖</h1>
         <div class="buttons">
             <button id="yes">Yes</button>
             <button id="no">No</button>
@@ -83,7 +83,7 @@
         </div>
         <div class="celebration">
             <img src="https://i.pinimg.com/originals/5e/fe/9b/5efe9bd01468e5dd22843ad58140fbee.gif" alt="Celebration Confetti">
-            <p>Yay! 🎉 You said yes!</p>
+            <p>Finallyyy! 🎉 You said yes!</p>
         </div>
     </div>
     <canvas id="confetti-canvas"></canvas>
@@ -96,7 +96,7 @@
         const celebration = document.querySelector('.celebration');
         let stage = 0;
 
-        // Handle No button click: change question with animation on first two clicks
+        // Handle No button click: change question with animation on first two click, and on third click disappear No button
         noButton.addEventListener('click', () => {
             if (stage === 0) {
                 question.style.opacity = '0';
@@ -108,20 +108,28 @@
             } else if (stage === 1) {
                 question.style.opacity = '0';
                 setTimeout(() => {
-                    question.textContent = "Abhi b sochle?";
+                    question.textContent = "Pleaseeee🥺?";
                     question.style.opacity = '1';
                 }, 500);
                 stage = 2;
+            } else if (stage === 2) {
+                question.style.opacity = '0';
+                setTimeout(() => {
+                    question.textContent = "Abb krke dikha fir?";
+                    question.style.opacity = '1';
+                }, 500);
+                noButton.style.display = 'none'; // Disappear No button on third click
+                stage = 3;
             }
-            // On third click and beyond, no further question change, but hovering will move it all over the page
+            // No further actions after second click
         });
 
-        // Function to move the No button randomly on hover, all over the page after stage 2, but keep it within the visible frame
+        // Function to move the No button randomly on hover, but since it disappears after second click, this won't trigger
         noButton.addEventListener('mouseover', () => {
             if (stage >= 2) {
-                // Calculate random position across the entire viewport, avoiding edges
+                // This won't happen since button is gone
                 const maxX = window.innerWidth - noButton.offsetWidth;
-                const maxY = window.innerHeight - noButton.offsetHeight; // Leave space for other elements
+                const maxY = window.innerHeight - noButton.offsetHeight;
 
                 const randomX = Math.max(20, Math.min(maxX, Math.random() * maxX));
                 const randomY = Math.max(100, Math.min(maxY, Math.random() * maxY));
